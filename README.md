@@ -11,18 +11,7 @@ c++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o space-invader
 ./space-invader
 ```
 
-Enter one command per turn. Use **a** or **d** to move one column, **f** to shoot, **af** or **df** to move and shoot, an empty line to wait, or **q** to quit. The board uses A for the ship, D for a invader and | for a shot. The game advances only on a valid move or wait.
-
-### Optional raylib window
-
-With raylib and its pkg-config entry installed, compile the window entry point separately:
-
-```sh
-c++ -std=c++17 window.cpp -o space-invader-window $(pkg-config --cflags --libs raylib)
-./space-invader-window
-```
-
-Use A/D or the arrow keys to move, Space to fire, and Escape to close. The window advances automatically. Both interfaces use the same game rules in game.h. Compile one entry point at a time because main.cpp, tests.cpp and window.cpp each have their own main function.
+Enter one command per turn. Use **a** or **d** to move one column, **f** to shoot, **af** or **df** to move and shoot, an empty line to wait, or **q** to quit. The board uses A for the ship, D for an invader and | for a shot. The game advances only on a valid move or wait.
 
 ## Completed work
 
@@ -60,11 +49,11 @@ For a quick live demo, start a fresh terminal game. Type **f**, then **df** four
 
 ## Remaining work
 
-Polish the window and add a restart control. Player names and saved high scores are still future work. The proposal's binary search tree leaderboard and graph-based enemy routes are optional extensions beyond the three required structures.
+Add a restart control. Player names and saved high scores are still future work. The proposal's binary search tree leaderboard and graph-based enemy routes are optional extensions beyond the three required structures.
 
 ## Known issues and limitations
 
-Enemies currently move straight down. Their attack is crossing the defense line. The game has no enemy-fired projectiles. Restarting requires launching the program again. The terminal build and automated tests were run on Linux. The optional graphical front end requires raylib and has not been compiled or play-tested in the checkpoint environment.
+Enemies currently move straight down. Their attack is crossing the defense line. The game has no enemy-fired projectiles. Restarting requires launching the program again. The terminal build and automated tests were run on Linux.
 
 ## AI assistance
 

@@ -5,7 +5,7 @@ struct Shot {
     int y;
 };
 
-// Circular singly linked list, like the head/tail list from the midterm.
+// Circular singly linked list
 class ShotList {
 public:
     struct Node {

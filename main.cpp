@@ -4,8 +4,8 @@
 
 int main() {
     Game game;
-    std::cout << "BEACON GUARD\nDefend the beacon from descending drones.\n"
-              << "A = ship, D = drone, | = shot\n"
+    std::cout << "SPACE INVADER\nDefend Earth from waves of alien invaders.\n"
+              << "A = ship, D = invader, | = shot\n"
               << "a/d move, f fire, Enter wait, q quit. Combine movement and fire with af or df.\n";
     std::string input;
     while (true) {

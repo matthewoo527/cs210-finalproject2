@@ -2,7 +2,7 @@
 #include <raylib.h>
 
 int main() {
-    InitWindow(460, 550, "Beacon Guard");
+    InitWindow(460, 550, "Space Invader");
     SetTargetFPS(60);
     Game game;
     double nextStep = GetTime();
@@ -24,7 +24,7 @@ int main() {
         }
         BeginDrawing();
         ClearBackground(Color{15, 24, 38, 255});
-        DrawText("BEACON GUARD", 22, 14, 28, RAYWHITE);
+        DrawText("SPACE INVADER", 22, 14, 28, RAYWHITE);
         DrawText(TextFormat("Wave %i     Score %i     Health %i", game.wave(),
                             game.score(), game.health()), 22, 55, 20, SKYBLUE);
         auto board = game.board();

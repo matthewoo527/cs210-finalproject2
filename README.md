@@ -1,25 +1,25 @@
-# Beacon Guard | CS210 Build Checkpoint
+# Space Invader | CS210 Build Checkpoint
 
-Beacon Guard is a single-player C++17 arcade game based on the space-defense idea in the proposal. Protect the bottom row by moving your ship under incoming drones and firing. Each destroyed drone earns 10 points. Each drone that reaches the defense line costs one health point, even if it misses the ship. You start with three health points.
+Space Invader is a single-player C++17 arcade shooter based on the Space Invaders project proposal. Move your ship along the bottom row and fire at waves of descending alien invaders. Each destroyed invader earns 10 points. Each invader that reaches the defense line costs one health point, even if it misses the ship. You start with three health points.
 
 ## Build and play
 
-Extract the ZIP and open a terminal in the SimpleBeaconGuard folder. The terminal version needs only a C++17 compiler. On macOS or Linux, run:
+Extract the ZIP and open a terminal in the SpaceInvader folder. The terminal version needs only a C++17 compiler. On macOS or Linux, run:
 
 ```sh
-c++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o beacon
-./beacon
+c++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o space-invader
+./space-invader
 ```
 
-Enter one command per turn. Use **a** or **d** to move one column, **f** to shoot, **af** or **df** to move and shoot, an empty line to wait, or **q** to quit. The board uses A for the ship, D for a drone and | for a shot. The game advances only on a valid move or wait.
+Enter one command per turn. Use **a** or **d** to move one column, **f** to shoot, **af** or **df** to move and shoot, an empty line to wait, or **q** to quit. The board uses A for the ship, D for a invader and | for a shot. The game advances only on a valid move or wait.
 
 ### Optional raylib window
 
 With raylib and its pkg-config entry installed, compile the window entry point separately:
 
 ```sh
-c++ -std=c++17 window.cpp -o beacon-window $(pkg-config --cflags --libs raylib)
-./beacon-window
+c++ -std=c++17 window.cpp -o space-invader-window $(pkg-config --cflags --libs raylib)
+./space-invader-window
 ```
 
 Use A/D or the arrow keys to move, Space to fire, and Escape to close. The window advances automatically. Both interfaces use the same game rules in game.h. Compile one entry point at a time because main.cpp, tests.cpp and window.cpp each have their own main function.
@@ -41,8 +41,8 @@ The board stores the ID at each occupied cell. When a shot reaches that cell, th
 ## Tests and sample run
 
 ```sh
-c++ -std=c++17 -Wall -Wextra -pedantic tests.cpp -o beacon-tests
-./beacon-tests
+c++ -std=c++17 -Wall -Wextra -pedantic tests.cpp -o space-invader-tests
+./space-invader-tests
 ```
 
 Expected output:
@@ -56,7 +56,7 @@ PASS gameplay
 
 The tests cover empty structures, circular links and shot removal, queue wraparound and capacity, colliding hash keys, duplicate keys, movement boundaries, spawning, scoring, wave advancement, and game over.
 
-For a quick live demo, start a fresh terminal game. Type **f**, then **df** four times (press Enter after each command). Press Enter ten more times to wait. The shots fired from columns 4, 6 and 8 hit the three drones in wave 1. The display reads **Wave 2   Score 30   Health 3**. Enter **q** to exit.
+For a quick live demo, start a fresh terminal game. Type **f**, then **df** four times (press Enter after each command). Press Enter ten more times to wait. The shots fired from columns 4, 6 and 8 hit the three invaders in wave 1. The display reads **Wave 2   Score 30   Health 3**. Enter **q** to exit.
 
 ## Remaining work
 
